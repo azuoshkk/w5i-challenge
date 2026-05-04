@@ -1,0 +1,257 @@
+:root {
+    /* Modern Slate Palette */
+    --bg-dark: #0f172a; 
+    --bg-panel: #1e293b; 
+    --text-main: #f8fafc; 
+    --text-muted: #94a3b8; 
+    --border: #334155; 
+    --accent: #8b5cf6;
+    --accent-hover: #a78bfa; 
+    --btn-checkin: #10b981;
+    --btn-checkin-hover: #34d399; 
+    --btn-checkout: #3b82f6;
+    --btn-checkout-hover: #60a5fa; 
+    --danger-bg: rgba(239, 68, 68, 0.1);
+    --danger-border: #ef4444; 
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box;
+    transition: background-color 0.3s ease;
+}
+
+/* 1. Page Load Animation & Container Centering */
+.container {
+    width: 100%;
+    max-width: 1050px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.6s ease-out; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. Gradient Title */
+h1 {
+    font-weight: 600;
+    margin-bottom: 5px;
+    background: linear-gradient(to right, var(--text-main), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+    text-align: center;
+}
+
+/* 3. Animated Navigation Links */
+nav {
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+    max-width: 800px;
+}
+
+nav a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--accent-hover);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--accent-hover);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* 4. Table Styling & Hover Effects */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-panel);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5); 
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    transition: background-color 0.2s ease;
+}
+
+th {
+    background-color: #0f172a;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+tbody tr {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    transform: scale(1.005);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.atrasado {
+    background-color: var(--danger-bg);
+    border-left: 4px solid var(--danger-border);
+}
+
+.atrasado:hover {
+    background-color: rgba(239, 68, 68, 0.15); 
+}
+
+/* 5. Interactive Buttons with Glow */
+.btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    white-space: nowrap; 
+    display: inline-block; 
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-checkin { background-color: var(--btn-checkin); }
+.btn-checkin:hover {
+    background-color: var(--btn-checkin-hover);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.4); 
+    transform: translateY(-2px);
+}
+
+.btn-checkout { background-color: var(--btn-checkout); }
+.btn-checkout:hover {
+    background-color: var(--btn-checkout-hover);
+    box-shadow: 0 0 12px rgba(59, 130, 246, 0.4); 
+    transform: translateY(-2px);
+}
+
+/* 6. Form Input Polish */
+.input-solucao {
+    padding: 8px 12px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    border-radius: 6px;
+    margin-right: 8px;
+    transition: all 0.3s ease;
+    min-width: 140px;
+}
+
+.input-solucao:focus {
+    outline: none;
+    border-color: var(--btn-checkout);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+/* 7. Premium Form Styles */
+.form-card {
+    background-color: var(--bg-panel);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 500px;
+    margin-top: 20px;
+    animation: fadeIn 0.6s ease-out;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+select, input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    border-radius: 6px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+select:focus, input[type="text"]:focus, input[type="number"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+}
+
+/* Custom Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    background-color: var(--accent);
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: var(--accent-hover);
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4);
+    transform: translateY(-2px);
+}

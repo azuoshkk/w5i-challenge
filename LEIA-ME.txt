@@ -1,0 +1,20 @@
+# Desafio W5i - Controle de Atendimentos
+Candidato: Guilherme C. Andrade
+
+## Tecnologias Utilizadas:
+- PHP (Puro)
+- MySQL / MariaDB (Via PDO)
+- HTML5 / CSS3 (Design Responsivo e Dark Mode)
+
+## Como rodar o projeto localmente:
+1. Coloque a pasta do projeto no diretório do seu servidor web local (ex: /www no Laragon ou /htdocs no XAMPP).
+2. Importe o arquivo `script_banco_de_dados.sql` no seu SGBD. Ele já contém os scripts de criação das tabelas e os dados iniciais inseridos para testes.
+3. Abra o arquivo `db.php` e ajuste as credenciais (usuário, senha e nome do banco), caso o seu ambiente local seja diferente do padrão (root / sem senha).
+4. Acesse o projeto pelo navegador (ex: http://localhost/w5i-challenge/index.php).
+
+## Incrementos ao Escopo Original:
+Conforme sugerido, adicionei algumas melhorias ao projeto:
+- Interface gráfica com Dark Mode e CSS centralizado.
+- Campo de "Descrição" no novo chamado, para contextualizar a tarefa.
+- Validação dupla (backend/frontend) para evitar dados duplicados ou inválidos (ex: prioridades com o mesmo tempo estimado ou tempos negativos).
+- Prevenção contra SQL Injection utilizando PDO Prepared Statements.
